@@ -8,7 +8,7 @@
     {
       "name": "WhatsApp Enzo",
       "icon": "💬",
-      "url": "https://wa.me/+393427190532",
+      "url": "https://wa.me/3427190532",
       "description": "Contatto diretto",
       "enabled": true
     },
@@ -25,13 +25,13 @@
       "url": "mailto:reasrl@reasrlgroup.com",
       "description": "Scrivimi via email ai nostri uffici commerciali",
       "enabled": true
-    }
+    },
     {
       "name": "Instagram",
       "icon": "📸",
       "url": "https://www.instagram.com/rea_s.r.l/",
       "description": "Il nostro showroom",
       "enabled": true
-    },
+    }
   ]
 }
