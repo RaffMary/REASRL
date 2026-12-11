@@ -1,44 +1,37 @@
 {
   "profile": {
-    "name": "Leela",
-    "subtitle": "A little bit of everything.",
-    "description": "Scegli dove vuoi trovarmi."
+    "name": "REA srl",
+    "subtitle": "I nostri contatti.",
+    "description": "Scegli dove vuoi trovarci."
   },
   "socials": [
     {
-      "name": "Instagram",
-      "icon": "📸",
-      "url": "https://www.instagram.com/_dg.rm_/",
-      "description": "Foto e quotidianità",
-      "enabled": true
-    },
-    {
-      "name": "Telegram",
-      "icon": "✈️",
-      "url": "https://t.me/@Ramadelgia",
-      "description": "Scrivimi direttamente",
-      "enabled": true
-    },
-    {
-      "name": "WhatsApp",
+      "name": "WhatsApp Enzo",
       "icon": "💬",
-      "url": "https://wa.me/+393279839495",
+      "url": "https://wa.me/+393427190532",
       "description": "Contatto diretto",
       "enabled": true
     },
     {
-      "name": "LinkedIn",
-      "icon": "💼",
-      "url": "https://linkedin.com/in/INSERISCI_USERNAME",
-      "description": "Il mio profilo professionale",
+      "name": "Email Enzo",
+      "icon": "✉️",
+      "url": "mailto:vinzesposito70@gmail.com",
+      "description": "Scrivimi via email",
       "enabled": true
     },
     {
-      "name": "Email",
+      "name": "Email commerciale",
       "icon": "✉️",
-      "url": "mailto:raffmary@live.com",
-      "description": "Scrivimi via email",
+      "url": "mailto:reasrl@reasrlgroup.com",
+      "description": "Scrivimi via email ai nostri uffici commerciali",
       "enabled": true
     }
+    {
+      "name": "Instagram",
+      "icon": "📸",
+      "url": "https://www.instagram.com/rea_s.r.l/",
+      "description": "Il nostro showroom",
+      "enabled": true
+    },
   ]
 }
