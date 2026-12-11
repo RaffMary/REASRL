@@ -84,15 +84,6 @@ box-shadow: 0 8px 22px rgba(130, 100, 160, 0.2);
         0 0 30px rgba(243, 201, 216, 0.5);
 }
 
-.profile-avatar::after {
-    content: "";
-    position: absolute;
-    inset: -7px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.65);
-    animation: avatarGlow 3s ease-in-out infinite;
-}
-
 @keyframes avatarFloat {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-6px); }
