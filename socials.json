@@ -1,0 +1,44 @@
+{
+  "profile": {
+    "name": "Leela",
+    "subtitle": "A little bit of everything.",
+    "description": "Scegli dove vuoi trovarmi."
+  },
+  "socials": [
+    {
+      "name": "Instagram",
+      "icon": "📸",
+      "url": "https://www.instagram.com/_dg.rm_/",
+      "description": "Foto e quotidianità",
+      "enabled": true
+    },
+    {
+      "name": "Telegram",
+      "icon": "✈️",
+      "url": "https://t.me/@Ramadelgia",
+      "description": "Scrivimi direttamente",
+      "enabled": true
+    },
+    {
+      "name": "WhatsApp",
+      "icon": "💬",
+      "url": "https://wa.me/+393279839495",
+      "description": "Contatto diretto",
+      "enabled": true
+    },
+    {
+      "name": "LinkedIn",
+      "icon": "💼",
+      "url": "https://linkedin.com/in/INSERISCI_USERNAME",
+      "description": "Il mio profilo professionale",
+      "enabled": true
+    },
+    {
+      "name": "Email",
+      "icon": "✉️",
+      "url": "mailto:raffmary@live.com",
+      "description": "Scrivimi via email",
+      "enabled": true
+    }
+  ]
+}
