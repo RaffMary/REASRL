@@ -63,11 +63,12 @@ if (!social.url.startsWith("mailto:")) {
 function saveContact() {
 const contact = "BEGIN:VCARD\n" +
     "VERSION:3.0\n" +
-    "N:Del Giacinto;Raffaela Maria;;;\n" +
-    "FN:Raffaela Maria Del Giacinto\n" +
-    "TEL;TYPE=CELL:+393279839495\n" +
-    "EMAIL:raffmary@live.com\n" +
-    "URL:https://raffmary.github.io/smart-social-card-clean/\n" +
+    "N:REA ;srl;;;\n" +
+    "FN:Rea srl\n" +
+    "TEL;TYPE=CELL:+393427190532\n" +
+    "EMAIL:vinzesposito70@gmail.com\n" +
+    "EMAILCOMMERCIALE:reasrl@reasrlgroup.com\n"+
+    "URL:https://raffmary.github.io/REASRL/\n" +
     "END:VCARD";
 
 const blob = new Blob([contact], {
