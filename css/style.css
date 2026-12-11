@@ -22,7 +22,7 @@ background:
         rgba(40, 35, 55, 0.25),
         rgba(40, 35, 55, 0.25)
     ),
-    url("../images/background.jpg");
+    url("../images/background.png");
 
 background-size: cover;
 background-position: center;
