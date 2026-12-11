@@ -1,0 +1,357 @@
+/* SMART SOCIAL CARD - PASTEL GLASS DESIGN */
+:root {
+--pink: #f3c9d8;
+--lavender: #dcd3f5;
+--blue: #cce5f2;
+--mint: #d4eee4;
+--cream: #fffaf5;
+--text: #fff4e8;
+--glass: rgba(255, 255, 255, 0.72);
+}
+{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+min-height: 100vh;
+font-family: "Segoe UI", sans-serif;
+color: var(--text);
+background:
+    linear-gradient(
+        rgba(40, 35, 55, 0.25),
+        rgba(40, 35, 55, 0.25)
+    ),
+    url("../images/background.jpg");
+
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+background-attachment: fixed;
+
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 30px 16px;
+}
+#app {
+width: 100%;
+max-width: 430px;
+padding: 35px 25px;
+background: rgba(255, 255, 255, 0.16);
+backdrop-filter: blur(3px);
+-webkit-backdrop-filter: blur(3px);
+
+border: 1px solid rgba(255, 255, 255, 0.85);
+border-radius: 28px;
+
+box-shadow: 0 15px 45px rgba(30, 20, 50, 0.18);
+
+animation: fadeIn 1s ease;
+}
+/* PROFILO */
+.profile-header {
+text-align: center;
+margin-bottom: 32px;
+}
+.profile-avatar {
+width: 110px;
+height: 110px;
+margin: 0 auto 18px;
+border-radius: 50%;
+
+background: linear-gradient(
+    135deg,
+    #173B8F,
+    #2456C5,
+    #4D83E8
+);
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+border: 4px solid rgba(255, 255, 255, 0.8);
+
+box-shadow: 0 8px 22px rgba(130, 100, 160, 0.2);
+}
+/* AVATAR ANIMATO */
+.profile-avatar {
+    position: relative;
+    animation: avatarFloat 3s ease-in-out infinite;
+    box-shadow:
+        0 0 15px rgba(220, 211, 245, 0.8),
+        0 0 30px rgba(243, 201, 216, 0.5);
+}
+
+.profile-avatar::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    animation: avatarGlow 3s ease-in-out infinite;
+}
+
+@keyframes avatarFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes avatarGlow {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.04); }
+}
+.profile-name {
+    font-size: 29px;
+    margin-bottom: 6px;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+.profile-subtitle {
+    font-size: 14px;
+    opacity: 1;
+    color: #fff4e8;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.75);
+    margin-bottom: 12px;
+}
+.profile-description {
+    font-size: 15px;
+    color: #fff4e8;
+    line-height: 1.6;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
+}
+/* SOCIAL */
+.social-section h2 {
+text-align: center;
+font-size: 19px;
+margin-bottom: 18px;
+}
+#social-links {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+.social-card {
+display: flex;
+align-items: center;
+gap: 14px;
+padding: 16px 18px;
+text-decoration: none;
+color: #40364a;
+
+background: rgba(255, 255, 255, 0.88);
+border: 1px solid rgba(255, 255, 255, 0.85);
+border-radius: 19px;
+
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+
+box-shadow: 0 5px 15px rgba(100, 130, 160, 0.08);
+
+transition: all 0.3s ease;
+}
+.social-card:hover {
+transform: translateY(-4px) scale(1.02);
+background: rgba(255, 255, 255, 0.92);
+border-color: rgba(170, 210, 230, 0.9);
+
+box-shadow:
+    0 8px 22px rgba(120, 170, 195, 0.18),
+    0 0 15px rgba(220, 235, 250, 0.5);
+}
+.social-icon {
+font-size: 25px;
+}
+.social-info {
+display: flex;
+flex-direction: column;
+gap: 3px;
+flex: 1;
+}
+.social-info strong {
+font-size: 15px;
+}
+.social-info small {
+font-size: 12px;
+opacity: 1;
+color: #554a60;
+}
+.social-arrow {
+font-size: 20px;
+}
+/* CONTATTO */
+.contact-section {
+margin-top: 25px;
+}
+#save-contact {
+width: 100%;
+padding: 15px;
+border: none;
+border-radius: 16px;
+
+background: linear-gradient(
+    120deg,
+    var(--pink),
+    var(--lavender)
+);
+
+color: #40364a;
+font-size: 15px;
+font-weight: 600;
+
+cursor: pointer;
+transition: transform 0.2s ease;
+}
+#save-contact:hover {
+transform: scale(1.03);
+}
+/* FOOTER */
+footer {
+text-align: center;
+margin-top: 25px;
+font-size: 12px;
+opacity: 0.7;
+}
+/* ANIMAZIONI */
+@keyframes fadeIn {
+from {
+opacity: 0;
+transform: translateY(15px);
+}
+to {
+    opacity: 1;
+    transform: translateY(0);
+}
+}
+/* SMARTPHONE */
+@media (max-width: 480px) {
+
+body {
+    padding: 12px;
+    background-attachment: scroll;
+}
+
+#app {
+    width: 100%;
+    max-width: 100%;
+    min-height: calc(100vh - 24px);
+    min-height: calc(100svh - 24px);
+    padding: 35px 20px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.profile-avatar {
+    width: 95px;
+    height: 95px;
+}
+
+.profile-avatar {
+    width: 95px;
+    height: 95px;
+}
+/* DECORAZIONI MARINE E LUNARI */
+
+.profile-header {
+    position: relative;
+}
+    .profile-avatar { 
+        position: relative;
+    }    
+     .profile-avatar { 
+        overflow: visible;
+    } 
+
+.profile-avatar::before {
+    content: "☾  ✦";
+    position: absolute;
+    display: block;
+    top: -18px;
+    right: -25px;
+    font-size: 23px;
+    color: #8ebbd2;
+    text-shadow: 0 0 10px rgba(255,255,255,0.9);
+    transform: rotate(12deg);
+    z-index: 2;
+}
+
+.profile-header::after {
+    content: "✧  〜  ✧";
+    display: block;
+    margin: -8px auto 15px;
+    color: #86b8ca;
+    font-size: 18px;
+    letter-spacing: 5px;
+    opacity: 0.85;
+    animation: seaShimmer 4s ease-in-out infinite;
+}
+
+@keyframes seaShimmer {
+    0%, 100% {
+        opacity: 0.55;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+}
+.profile-avatar span {
+    font-size: 42px;
+}
+}
+/* Test di salvataggio */
+/* DECORAZIONI MARINE E LUNARI - TUTTI GLI SCHERMI */
+
+.profile-avatar {
+    position: relative;
+    overflow: visible;
+}
+
+.profile-avatar::before {
+    content: "☾  ✦";
+    position: absolute;
+    display: block;
+    top: -18px;
+    right: -25px;
+    font-size: 23px;
+    color: #8ebbd2;
+    text-shadow: 0 0 10px rgba(255,255,255,0.9);
+    transform: rotate(12deg);
+    z-index: 2;
+}
+
+
+.profile-header::after {
+    content: "✧  〜  ✧";
+    display: block;
+    margin: -8px auto 15px;
+    color: #86b8ca;
+    font-size: 18px;
+    letter-spacing: 5px;
+    opacity: 0.85;
+    animation: seaShimmer 4s ease-in-out infinite;
+}
+
+@media (max-width: 600px) {
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 10px;
+    align-items: stretch;
+    box-sizing: border-box;
+}
+
+#app {
+    width: 100%;
+    max-width: none;
+    min-height: calc(100vh - 20px);
+    min-height: calc(100svh - 20px);
+    margin: 0;
+    padding: 40px 24px;
+    border-radius: 28px;
+    box-sizing: border-box;
+}
+}
