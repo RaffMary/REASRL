@@ -8,7 +8,7 @@
 --text: #fff4e8;
 --glass: rgba(255, 255, 255, 0.72);
 }
-{
+*{
 margin: 0;
 padding: 0;
 box-sizing: border-box;
@@ -22,7 +22,7 @@ background:
         rgba(40, 35, 55, 0.25),
         rgba(40, 35, 55, 0.25)
     ),
-    url("../images/background.png");
+    url("REASRL/images/background.png");
 
 background-size: cover;
 background-position: center;
