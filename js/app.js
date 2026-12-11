@@ -1,116 +1,133 @@
-// SMART SOCIAL CARD
-// Caricamento della configurazione
-document.addEventListener("DOMContentLoaded", () => {
-loadSocialCard();
+const CONFIG_URL = "config/socials.json";
 
-document.getElementById("save-contact").addEventListener("click", saveContact);
+// Numero aziendale con prefisso internazionale
+const PHONE_NUMBER = "+393427190532";
 
-document.getElementById("download-qr").addEventListener("click", downloadQRCode);
-});
+let profile = {};
+let socials = [];
 
+// Carica i dati dal file JSON
 async function loadSocialCard() {
 try {
-const response = await fetch("config/socials.json");
+const response = await fetch(CONFIG_URL);
 
     if (!response.ok) {
-        throw new Error("Impossibile caricare la configurazione");
+        throw new Error("Impossibile caricare socials.json");
     }
 
     const data = await response.json();
 
-    // Aggiorna le informazioni del profilo
-    document.querySelector(".profile-name").textContent = data.profile.name;
-    document.querySelector(".profile-subtitle").textContent = data.profile.subtitle;
-    document.querySelector(".profile-description").textContent = data.profile.description;
+    profile = data.profile;
+    socials = data.socials;
 
-    // Crea i pulsanti dei social
-    const socialContainer = document.getElementById("social-links");
-    socialContainer.innerHTML = "";
-
-    data.socials
-        .filter(social => social.enabled)
-        .forEach(social => {
-            const link = document.createElement("a");
-
-            link.className = "social-card";
-            link.href = social.url;
-
-if (!social.url.startsWith("mailto:")) {
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-}
-
-            link.innerHTML = `
-                <span class="social-icon">${social.icon}</span>
-                <span class="social-info">
-                    <strong>${social.name}</strong>
-                    <small>${social.description}</small>
-                </span>
-                <span class="social-arrow">→</span>
-            `;
-
-            socialContainer.appendChild(link);
-        });
+    renderSocials();
 
 } catch (error) {
-    console.error("Errore Smart Social Card:", error);
+    console.error("Errore nel caricamento:", error);
 
-    document.getElementById("social-links").textContent =
-        "Non è stato possibile caricare i social. Riprova più tardi.";
+    document.getElementById("social-links").innerHTML =
+        "<p>Non è stato possibile caricare i contatti.</p>";
 }
 }
-// GENERAZIONE CONTATTO DIGITALE
+
+// Mostra i contatti nella Smart Card
+function renderSocials() {
+const container = document.getElementById("social-links");
+
+container.innerHTML = "";
+
+socials
+    .filter(contact => contact.enabled)
+    .forEach(contact => {
+        const link = document.createElement("a");
+
+        link.className = "social-card";
+
+        // Corregge il link WhatsApp senza modificare il numero originale
+        let url = contact.url;
+
+        if (url.startsWith("https://wa.me/")) {
+            url = "https://wa.me/" + url
+                .replace("https://wa.me/", "")
+                .replace("+", "");
+        }
+
+        link.href = url;
+        link.target = url.startsWith("http") ? "_blank" : "_self";
+        link.rel = "noopener noreferrer";
+
+        link.innerHTML = `
+            <span class="social-icon">${contact.icon}</span>
+            <span class="social-info">
+                <strong>${contact.name}</strong>
+                <small>${contact.description}</small>
+            </span>
+        `;
+
+        container.appendChild(link);
+    });
+}
+// Salva il contatto aziendale in rubrica
 function saveContact() {
-const contact = "BEGIN:VCARD\n" +
-    "VERSION:3.0\n" +
-    "N:REA ;srl;;;\n" +
-    "FN:Rea srl\n" +
-    "TEL;TYPE=CELL:+393427190532\n" +
-    "EMAIL:vinzesposito70@gmail.com\n" +
-    "EMAILCOMMERCIALE:reasrl@reasrlgroup.com\n"+
-    "URL:https://raffmary.github.io/REASRL/\n" +
-    "END:VCARD";
+const contact =
+"BEGIN:VCARD\r\n" +
+"VERSION:3.0\r\n" +
+"FN:REA srl\r\n" +
+"ORG:REA srl\r\n" +
+"TEL;TYPE=WORK,VOICE:" + PHONE_NUMBER + "\r\n" +
+"EMAIL;TYPE=INTERNET:vinzesposito70@gmail.com\r\n" +
+"EMAIL;TYPE=WORK:reasrl@reasrlgroup.com\r\n" +
+"URL:https://www.instagram.com/rea_s.r.l/\r\n" +
+"END:VCARD";
 
 const blob = new Blob([contact], {
     type: "text/vcard;charset=utf-8"
 });
 
 const url = URL.createObjectURL(blob);
-const link = document.createElement("a");
 
+const link = document.createElement("a");
 link.href = url;
-link.download = "Contatto.vcf";
+link.download = "REA-srl.vcf";
 
 document.body.appendChild(link);
 link.click();
-
 document.body.removeChild(link);
+
 URL.revokeObjectURL(url);
 }
-// GENERAZIONE E DOWNLOAD QR CODE
+
+// Genera il QR Code della Smart Card
 function downloadQRCode() {
 const qrContainer = document.createElement("div");
 
 new QRCode(qrContainer, {
-    text: "https://raffmary.github.io/smart-social-card-clean/",
-    width: 500,
-    height: 500,
-    colorDark: "#51475b",
-    colorLight: "#ffffff",
+    text: window.location.href,
+    width: 300,
+    height: 300,
     correctLevel: QRCode.CorrectLevel.H
 });
 
-setTimeout(() => {
-    const qrImage = qrContainer.querySelector("canvas");
+const canvas = qrContainer.querySelector("canvas");
 
-    if (!qrImage) {
-        alert("Impossibile generare il QR Code. Riprova.");
-        return;
-    }
-
-    const link = document.createElement("a");
-    link.href = qrImage.toDataURL("image/png");
-    link.download = "Smart-Social-Card-QR.png";
-    link.click();
-}, 300);
+if (!canvas) {
+    console.error("Impossibile generare il QR Code.");
+    return;
 }
+
+const link = document.createElement("a");
+link.href = canvas.toDataURL("image/png");
+link.download = "REA-srl-QR.png";
+link.click();
+}
+
+// Collega i pulsanti alle funzioni
+document.addEventListener("DOMContentLoaded", () => {
+loadSocialCard();
+
+document.getElementById("save-contact")
+    ?.addEventListener("click", saveContact);
+
+document.getElementById("download-qr")
+    ?.addEventListener("click", downloadQRCode);
+});
